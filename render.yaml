@@ -1,0 +1,25 @@
+# Lets "Deploy to Render" set up Doorman in a few clicks. Your rules, the Meta token and the comments Doorman has seen are
+# kept on a disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: doorman
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: doorman-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DOORMAN_PASSWORD
+        generateValue: true
+      - key: DOORMAN_SECRET
+        generateValue: true
+      - key: DOORMAN_DATA_DIR
+        value: /var/data
+      - key: DOORMAN_TRUST_PROXY
+        value: "1"

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doorman: keeps scams and spam out of your Facebook and Instagram comments</title>
+  <meta name="description" content="Doorman watches the comments under your Facebook and Instagram posts and ads, hides scams, spam and abuse as they arrive, and puts real questions in one inbox with a suggested reply. It hides and never deletes. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#F2F5FB">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Doorman" width="170" height="42">
+    <nav><a href="app/">Try the demo</a><a href="https://github.com/amancollective/doorman#install-it">Install</a><a href="https://github.com/amancollective/doorman">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Your ads get the comments. <em>Doorman keeps out the scams.</em></h1>
+      <p>Fake support accounts, "DM me to earn $500 a day" and crypto links show up under ads within minutes, and they make a brand look abandoned. Doorman checks your Facebook and Instagram comments every five minutes, hides the junk, and gathers the real questions in one place with a reply ready.</p>
+      <p class="cta"><a class="btn primary" href="app/">Try the demo</a><a class="btn" href="https://github.com/amancollective/doorman#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="Doorman's inbox for a clothing brand: questions about sizing and an order waiting with suggested replies, and figures above: 5 questions waiting and 6 comments hidden this week.">
+    </section>
+    <section class="card">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>Hides scams and spam</b>Fake prize messages, follower sellers, crypto pitches and links to other sites, on posts and on running ads. Look-alike spellings such as f0llow are caught too.</li>
+        <li><b>Hides abuse</b>Slurs and insults on your list are hidden as they arrive. The person who wrote it isn't told.</li>
+        <li><b>Answers questions</b>Questions about orders, sizing, shipping and returns go to one inbox, each with a saved reply ready to edit. Nothing posts until you press Post reply.</li>
+        <li><b>Never deletes</b>Everything it hides can be shown again with one press, and the log says what was hidden and why.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><b>Run Doorman</b> on your own server, with Docker or on Render.</li>
+        <li><b>Make a Meta app</b> and a Page access token with the permissions in the README. Your Instagram account has to be a business or creator account linked to the Page.</li>
+        <li><b>Paste the token and your Page ID</b> under Connections. Doorman finds your recent posts and running ads and starts watching.</li>
+      </ol>
+<pre>docker run -d -p 8080:8080 -v doorman-data:/data \
+  -e DOORMAN_PASSWORD='choose-a-long-password' \
+  doorman</pre>
+    </section>
+    <section class="card">
+      <h2>What it doesn't do</h2>
+      <p>Doorman works with Facebook Pages and Instagram business accounts through Meta's Graph API. It doesn't cover TikTok, YouTube or direct messages yet, and it uses word lists rather than AI, so you'll want to add the words your own spammers use. Meta usually has to review your app before it can read comments from people outside your team.</p>
+    </section>
+    <section class="card">
+      <h2>Want help?</h2>
+      <p>Doorman is made by Aman Dudeja. To get it set up for your brand, with rules and replies that fit your customers, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Doorman is open source under the GNU AGPL, version 3. The demo's brand, people and comments are made up. Facebook, Instagram and Meta are trademarks of Meta Platforms; Doorman isn't made by Meta or connected with it.</footer>
+</body>
+</html>

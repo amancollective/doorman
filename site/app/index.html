@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F2F5FB">
+<title>Doorman</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Demo with a made-up clothing brand's Facebook Page and Instagram, all in this tab. Nothing real is read, hidden or posted. <a href="../">About Doorman</a></div>
+<section id="login" class="login" hidden>
+  <img src="../logo.svg" alt="Doorman" width="220" height="55">
+  <form id="login-form">
+    <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</section>
+<div id="shell" class="shell" hidden>
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/"><img src="../logo.svg" alt="Doorman" width="160" height="40"></a>
+    <a href="#/inbox" data-nav="inbox">Inbox</a>
+    <a href="#/rules" data-nav="rules">Rules</a>
+    <a href="#/replies" data-nav="replies">Saved replies</a>
+    <a href="#/connections" data-nav="connections">Connections</a>
+    <a href="#/logs" data-nav="logs">Logs</a>
+    <p class="care">Doorman hides, it never deletes. Hidden comments can be shown again, and nothing is posted until you press Post reply.</p>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="../shared/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

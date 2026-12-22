@@ -1,0 +1,35 @@
+{
+  "name": "doorman",
+  "version": "1.0.0",
+  "description": "Watches the comments under your Facebook and Instagram posts and ads, hides scams, spam and abuse the moment they appear, and puts real questions in one inbox with a suggested reply. It hides and never deletes, and posts nothing until you press Post reply. You host it.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/doorman",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/doorman.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/doorman/issues"
+  },
+  "keywords": [
+    "comment-moderation",
+    "facebook",
+    "instagram",
+    "meta-ads",
+    "spam-filter",
+    "small-business",
+    "self-hosted"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.js\""
+  }
+}
